@@ -86,8 +86,7 @@ void RecordCommandBuffer(
     vkCmdEndRenderPass(commandBuffer);
     vkEndCommandBuffer(commandBuffer);
 }
-
-bool VulkanRender::RenderRUN()
+bool VulkanRender::RenderContext()
 {
     vkb::InstanceBuilder builder;
     auto inst_ret = builder.set_app_name("Pannocorf")
@@ -100,21 +99,6 @@ bool VulkanRender::RenderRUN()
         return false;
     }
     vkb::Instance vkb_inst = inst_ret.value();
-
-    if (!glfwInit())
-    {
-        return false;
-    }
-    glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-    GLFWwindow *window = glfwCreateWindow(1920, 1080, "Pannocorf", nullptr, nullptr);
-
-    VkSurfaceKHR surface = VK_NULL_HANDLE;
-    VkResult glfw_result = glfwCreateWindowSurface(vkb_inst, window, nullptr, &surface);
-    if (glfw_result != VK_SUCCESS)
-    {
-        std::cerr << "Failed to create window surface. Error: " << glfw_result << '\n';
-        return false;
-    }
 
     vkb::PhysicalDeviceSelector selector{vkb_inst};
     auto phys_ret = selector.set_surface(surface).select();
@@ -153,6 +137,9 @@ bool VulkanRender::RenderRUN()
         return false;
     }
     uint32_t graphics_queue_family_index = queue_family_index_ret.value();
+}
+bool VulkanRender::RenderRUN()
+{
 
     vkb::SwapchainBuilder swapchain_builder{vkb_device};
     auto swap_ret = swapchain_builder.build();
