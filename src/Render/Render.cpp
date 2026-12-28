@@ -90,7 +90,7 @@ void RecordCommandBuffer(
 bool VulkanRender::RenderRUN()
 {
     vkb::InstanceBuilder builder;
-    auto inst_ret = builder.set_app_name("LTEG Engine Vulkan")
+    auto inst_ret = builder.set_app_name("Pannocorf")
                         .request_validation_layers()
                         .use_default_debug_messenger()
                         .build();
@@ -106,7 +106,7 @@ bool VulkanRender::RenderRUN()
         return false;
     }
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-    GLFWwindow *window = glfwCreateWindow(1920, 1080, "LTEG Engine Vulkan", nullptr, nullptr);
+    GLFWwindow *window = glfwCreateWindow(1920, 1080, "Pannocorf", nullptr, nullptr);
 
     VkSurfaceKHR surface = VK_NULL_HANDLE;
     VkResult glfw_result = glfwCreateWindowSurface(vkb_inst, window, nullptr, &surface);
