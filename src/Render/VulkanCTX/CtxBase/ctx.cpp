@@ -32,8 +32,8 @@ bool Context::InitPhysdeviceSelector()
 
 bool Context::InitDevice()
 {
-    device_builder;
-    auto dev_ret = device_builder.build();
+    vkb::DeviceBuilder builder{phys_device};
+    auto dev_ret = builder.build();
     if (!dev_ret)
     {
         std::cerr << "Failed to create Vulkan device. Error: " << dev_ret.error().message() << '\n';
@@ -54,6 +54,7 @@ bool Context::InitGraphVkQueue()
         return false;
     }
     graphics_queue = graphics_queue_ret.value();
+    return true;
 }
 
 bool Context::InitGraphQueueFamilyIndex()
@@ -68,33 +69,45 @@ bool Context::InitGraphQueueFamilyIndex()
         return false;
     }
     uint32_t graphics_queue_family_index = queue_family_index_ret.value();
+    return true;
 }
 
 bool Context::InitVulkan()
 {
 
-    if (!InitInstance)
-    {
+    if (!InitInstance())
         return false;
+    if (!InitPhysdeviceSelector())
+        return false;
+    if (!InitDevice())
+        return false;
+    if (!InitGraphVkQueue())
+        return false;
+    if (!InitGraphQueueFamilyIndex())
+        return false;
+    return true;
+}
+
+bool Context::ClearVulkanCtx()
+{
+    if (device != VK_NULL_HANDLE)
+    {
+        vkDeviceWaitIdle(device);
     }
 
-    if (!InitPhysdeviceSelector)
+    if (vkb_device.device != VK_NULL_HANDLE)
     {
-        return false;
+        vkb::destroy_device(vkb_device);
+        vkb_device = {};
+        device = VK_NULL_HANDLE;
     }
 
-    if (!InitDevice)
+    if (vkb_inst.instance != VK_NULL_HANDLE)
     {
-        return false;
+        vkb::destroy_instance(vkb_inst);
+        vkb_inst = {};
+        instance = VK_NULL_HANDLE;
     }
 
-    if (!InitGraphVkQueue)
-    {
-        return false;
-    }
-
-    if (!InitGraphQueueFamilyIndex)
-    {
-        return false;
-    }
+    return true;
 }
