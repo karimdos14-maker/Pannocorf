@@ -1,64 +1,34 @@
 #include "FrameCTX.h"
 #include <iostream>
 
-bool FrameCTX::Init(VkDevice device, uint32_t graphics_queue_family_index, size_t swapchain_image_count)
+bool FrameCTX::InitSync(VkDevice device, uint32_t maxFramesInFlight)
 {
-    VkCommandPoolCreateInfo pool_info{};
-    pool_info.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
-    pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
-    pool_info.queueFamilyIndex = graphics_queue_family_index;
-
-    if (vkCreateCommandPool(device, &pool_info, nullptr, &command_pool) != VK_SUCCESS)
+    if (device == VK_NULL_HANDLE || maxFramesInFlight == 0)
     {
-        std::cerr << "Failed to create command pool\n";
         return false;
     }
 
-    command_buffers.resize(MAX_FRAMES_IN_FLIGHT);
+    CleanupSync(device);
 
-    VkCommandBufferAllocateInfo alloc_info{};
-    alloc_info.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
-    alloc_info.commandPool = command_pool;
-    alloc_info.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
-    alloc_info.commandBufferCount = MAX_FRAMES_IN_FLIGHT;
+    imageAvailableSemaphores.resize(maxFramesInFlight, VK_NULL_HANDLE);
+    renderFinishedSemaphores.resize(maxFramesInFlight, VK_NULL_HANDLE);
+    inFlightFences.resize(maxFramesInFlight, VK_NULL_HANDLE);
 
-    if (vkAllocateCommandBuffers(device, &alloc_info, command_buffers.data()) != VK_SUCCESS)
+    VkSemaphoreCreateInfo semInfo{};
+    semInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
+
+    VkFenceCreateInfo fenceInfo{};
+    fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
+    fenceInfo.flags = VK_FENCE_CREATE_SIGNALED_BIT;
+
+    for (uint32_t i = 0; i < maxFramesInFlight; ++i)
     {
-        std::cerr << "Failed to allocate command buffers\n";
-        Destroy(device);
-        return false;
-    }
-
-    image_available_semaphores.resize(MAX_FRAMES_IN_FLIGHT);
-    in_flight_fences.resize(MAX_FRAMES_IN_FLIGHT);
-
-    render_finished_semaphores.resize(swapchain_image_count);
-    images_in_flight.assign(swapchain_image_count, VK_NULL_HANDLE);
-
-    VkSemaphoreCreateInfo sem_info{};
-    sem_info.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
-
-    VkFenceCreateInfo fence_info{};
-    fence_info.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
-    fence_info.flags = VK_FENCE_CREATE_SIGNALED_BIT;
-
-    for (uint32_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++)
-    {
-        if (vkCreateSemaphore(device, &sem_info, nullptr, &image_available_semaphores[i]) != VK_SUCCESS ||
-            vkCreateFence(device, &fence_info, nullptr, &in_flight_fences[i]) != VK_SUCCESS)
+        if (vkCreateSemaphore(device, &semInfo, nullptr, &imageAvailableSemaphores[i]) != VK_SUCCESS ||
+            vkCreateSemaphore(device, &semInfo, nullptr, &renderFinishedSemaphores[i]) != VK_SUCCESS ||
+            vkCreateFence(device, &fenceInfo, nullptr, &inFlightFences[i]) != VK_SUCCESS)
         {
-            std::cerr << "Failed to create frame sync objects\n";
-            Destroy(device);
-            return false;
-        }
-    }
-
-    for (size_t i = 0; i < swapchain_image_count; i++)
-    {
-        if (vkCreateSemaphore(device, &sem_info, nullptr, &render_finished_semaphores[i]) != VK_SUCCESS)
-        {
-            std::cerr << "Failed to create render finished semaphore\n";
-            Destroy(device);
+            std::cerr << "Failed to create frame sync objects at index " << i << '\n';
+            CleanupSync(device);
             return false;
         }
     }
@@ -66,43 +36,90 @@ bool FrameCTX::Init(VkDevice device, uint32_t graphics_queue_family_index, size_
     return true;
 }
 
-void FrameCTX::Destroy(VkDevice device)
+void FrameCTX::CleanupSync(VkDevice device)
 {
-    for (VkSemaphore sem : render_finished_semaphores)
+    if (device == VK_NULL_HANDLE)
+    {
+        imageAvailableSemaphores.clear();
+        renderFinishedSemaphores.clear();
+        inFlightFences.clear();
+        return;
+    }
+
+    for (VkSemaphore sem : imageAvailableSemaphores)
     {
         if (sem != VK_NULL_HANDLE)
+        {
             vkDestroySemaphore(device, sem, nullptr);
+        }
     }
-    render_finished_semaphores.clear();
-    images_in_flight.clear();
+    imageAvailableSemaphores.clear();
 
-    for (VkSemaphore sem : image_available_semaphores)
+    for (VkSemaphore sem : renderFinishedSemaphores)
     {
         if (sem != VK_NULL_HANDLE)
+        {
             vkDestroySemaphore(device, sem, nullptr);
+        }
     }
-    image_available_semaphores.clear();
+    renderFinishedSemaphores.clear();
 
-    for (VkFence fence : in_flight_fences)
+    for (VkFence fence : inFlightFences)
     {
         if (fence != VK_NULL_HANDLE)
+        {
             vkDestroyFence(device, fence, nullptr);
+        }
     }
-    in_flight_fences.clear();
-
-    if (!command_buffers.empty() && command_pool != VK_NULL_HANDLE)
+    inFlightFences.clear();
+    imagesInFlight.clear();
+}
+bool FrameCTX::Init(VkDevice device, uint32_t graphics_queue_family_index, size_t swapchain_image_count)
+{
+    if (device == VK_NULL_HANDLE || swapchain_image_count == 0)
     {
-        vkFreeCommandBuffers(
-            device,
-            command_pool,
-            static_cast<uint32_t>(command_buffers.size()),
-            command_buffers.data());
+        return false;
     }
+
+    Destroy(device);
+
+    VkCommandPoolCreateInfo poolInfo{};
+    poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
+    poolInfo.queueFamilyIndex = graphics_queue_family_index;
+    poolInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
+
+    if (vkCreateCommandPool(device, &poolInfo, nullptr, &command_pool) != VK_SUCCESS)
+    {
+        return false;
+    }
+
+    command_buffers.resize(swapchain_image_count, VK_NULL_HANDLE);
+
+    VkCommandBufferAllocateInfo allocInfo{};
+    allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
+    allocInfo.commandPool = command_pool;
+    allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+    allocInfo.commandBufferCount = static_cast<uint32_t>(swapchain_image_count);
+
+    if (vkAllocateCommandBuffers(device, &allocInfo, command_buffers.data()) != VK_SUCCESS)
+    {
+        Destroy(device);
+        return false;
+    }
+
+    imagesInFlight.assign(swapchain_image_count, VK_NULL_HANDLE);
+
+    return true;
+}
+
+void FrameCTX::Destroy(VkDevice device)
+{
+    imagesInFlight.clear();
     command_buffers.clear();
 
-    if (command_pool != VK_NULL_HANDLE)
+    if (device != VK_NULL_HANDLE && command_pool != VK_NULL_HANDLE)
     {
         vkDestroyCommandPool(device, command_pool, nullptr);
-        command_pool = VK_NULL_HANDLE;
     }
+    command_pool = VK_NULL_HANDLE;
 }

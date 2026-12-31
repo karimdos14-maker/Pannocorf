@@ -1,0 +1,10 @@
+^D:\PROGRAMMING\PANNOCORF\BUID\_DEPS\FETCH_VK_BOOTSTRAP-SUBBUILD\CMAKEFILES\3DA687E0BCBF36800E42A3FA9F71F640\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild -BD:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/fetch_vk_bootstrap-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

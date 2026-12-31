@@ -1,21 +1,23 @@
-
 #include <Window.h>
 #include "../VulkanCTX/CtxBase/ctx.h"
+#include <iostream>
+
 bool WindowKhr::InitWindow()
 {
-    Context ctx;
-    WindowKhr winKHR;
     if (!glfwInit())
     {
+        std::cerr << "Failed to initialize GLFW\n";
         return false;
     }
+
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
     window = glfwCreateWindow(1920, 1080, "Pannocorf", nullptr, nullptr);
-    VkResult glfw_result = glfwCreateWindowSurface(ctx.GetInstance(), window, nullptr, &winKHR.surface);
-    if (glfw_result != VK_SUCCESS)
+    if (!window)
     {
-        std::cerr << "Failed to create window surface. Error: " << glfw_result << '\n';
+        std::cerr << "Failed to create GLFW window\n";
+        glfwTerminate();
         return false;
     }
+
     return true;
 }

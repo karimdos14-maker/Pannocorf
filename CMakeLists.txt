@@ -65,3 +65,6 @@ target_link_libraries(Pannocorf PRIVATE
     user32
     shell32
 )
+
+target_link_directories(Pannocorf PRIVATE "${CMAKE_SOURCE_DIR}/путь_к_glfw/lib-vc2017")
+target_link_libraries(Pannocorf PRIVATE glfw3)

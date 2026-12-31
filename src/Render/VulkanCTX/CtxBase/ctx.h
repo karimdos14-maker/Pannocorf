@@ -8,7 +8,7 @@
 class Context
 {
 public:
-    VkInstance GetInstance() const { return instance; }
+    bool InitSurface(GLFWwindow *window);
     bool InitInstance();
     bool InitPhysdeviceSelector();
     bool InitDevice();
@@ -16,7 +16,7 @@ public:
     bool InitGraphQueueFamilyIndex();
     bool InitVulkan();
     bool ClearVulkanCtx();
-
+    VkInstance GetInstance() const { return instance; }
     VkDevice GetDevice() const { return device; }
     VkPhysicalDevice GetPhysicalDevice() const { return phys_device; }
     const vkb::Device &GetVkbDevice() const { return vkb_device; }
@@ -28,6 +28,7 @@ public:
     WindowKhr &GetWindow() { return win; }
 
 private:
+    VkSurfaceKHR surface = VK_NULL_HANDLE;
     vkb::Instance vkb_inst{};
     VkInstance instance = VK_NULL_HANDLE;
     vkb::PhysicalDevice phys_device{};

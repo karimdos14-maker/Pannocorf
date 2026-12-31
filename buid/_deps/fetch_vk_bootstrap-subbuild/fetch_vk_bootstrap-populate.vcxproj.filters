@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\9eb3e1b89b00c756c3bc77201b6a4ac8\fetch_vk_bootstrap-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\0abd5ad6d0ab4ad9131367c208a5a4ac\fetch_vk_bootstrap-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\3da687e0bcbf36800e42a3fa9f71f640\fetch_vk_bootstrap-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="D:\programming\Pannocorf\buid\_deps\fetch_vk_bootstrap-subbuild\CMakeFiles\fetch_vk_bootstrap-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{31B3FB2E-1410-36A8-91B7-03136170DBCF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
