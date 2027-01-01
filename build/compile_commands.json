@@ -1,0 +1,62 @@
+[
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\main.cpp.obj -c D:\\programming\\Pannocorf\\main.cpp",
+  "file": "D:/programming/Pannocorf/main.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/main.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Core\\Engine\\Engine.cpp.obj -c D:\\programming\\Pannocorf\\src\\Core\\Engine\\Engine.cpp",
+  "file": "D:/programming/Pannocorf/src/Core/Engine/Engine.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Core/Engine/Engine.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\RenderCore\\Render.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\RenderCore\\Render.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/RenderCore/Render.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/RenderCore/Render.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\VulkanCTX\\CtxBase\\ctx.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\VulkanCTX\\CtxBase\\ctx.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase/ctx.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxBase/ctx.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\VulkanCTX\\CtxMore\\swapchainCTX.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\VulkanCTX\\CtxMore\\swapchainCTX.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore/swapchainCTX.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/swapchainCTX.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\VulkanCTX\\CtxMore\\PipelineCTX.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\VulkanCTX\\CtxMore\\PipelineCTX.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore/PipelineCTX.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/PipelineCTX.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\VulkanCTX\\CtxMore\\FrameCTX.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\VulkanCTX\\CtxMore\\FrameCTX.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore/FrameCTX.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/FrameCTX.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -DGLFW_INCLUDE_VULKAN -ID:/programming/Pannocorf -ID:/programming/Pannocorf/src -ID:/programming/Pannocorf/src/Core -ID:/programming/Pannocorf/src/Render -ID:/programming/Pannocorf/src/Render/RenderCore -ID:/programming/Pannocorf/src/Render/VulkanCTX -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxBase -ID:/programming/Pannocorf/src/Render/VulkanCTX/CtxMore -ID:/programming/Pannocorf/src/Render/Window -ID:/glfw-3.5.1.bin.WIN64/glfw-3.5.1.bin.WIN64/include -ID:/programming/Pannocorf/build/_deps/glm-src -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -o CMakeFiles\\Pannocorf.dir\\src\\Render\\Window\\Window.cpp.obj -c D:\\programming\\Pannocorf\\src\\Render\\Window\\Window.cpp",
+  "file": "D:/programming/Pannocorf/src/Render/Window/Window.cpp",
+  "output": "D:/programming/Pannocorf/build/CMakeFiles/Pannocorf.dir/src/Render/Window/Window.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -ID:/programming/Pannocorf/build/_deps/glm-src -g -std=c++20 -o _deps\\glm-build\\glm\\CMakeFiles\\glm.dir\\detail\\glm.cpp.obj -c D:\\programming\\Pannocorf\\build\\_deps\\glm-src\\glm\\detail\\glm.cpp",
+  "file": "D:/programming/Pannocorf/build/_deps/glm-src/glm/detail/glm.cpp",
+  "output": "D:/programming/Pannocorf/build/_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj"
+},
+{
+  "directory": "D:/programming/Pannocorf/build",
+  "command": "D:\\mingw64\\mingw64\\bin\\g++.exe -ID:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src -isystem D:/Vulkan_SDK/include -g -std=c++20 -Wall -Wextra -Wconversion -Wsign-conversion -o _deps\\fetch_vk_bootstrap-build\\CMakeFiles\\vk-bootstrap.dir\\src\\VkBootstrap.cpp.obj -c D:\\programming\\Pannocorf\\build\\_deps\\fetch_vk_bootstrap-src\\src\\VkBootstrap.cpp",
+  "file": "D:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-src/src/VkBootstrap.cpp",
+  "output": "D:/programming/Pannocorf/build/_deps/fetch_vk_bootstrap-build/CMakeFiles/vk-bootstrap.dir/src/VkBootstrap.cpp.obj"
+}
+]

@@ -5,14 +5,15 @@
 class Scene
 {
 public:
-    Scene();
-    ~Scene();
-    struct SceneStr
+    Scene()
     {
-        float sizeScene = 1000.0f;
-        std::vector<glm::vec3> positions;
+        struct SceneStr
+        {
+            float sizeScene = 1000.0f;
+            std::vector<glm::vec3> positions;
+        };
     };
+    ~Scene();
 
 private:
-    SceneStr data_;
 };

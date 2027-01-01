@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/fetch_vk_bootstrap-populate"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/3da687e0bcbf36800e42a3fa9f71f640/fetch_vk_bootstrap-populate.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/0abd5ad6d0ab4ad9131367c208a5a4ac/fetch_vk_bootstrap-populate-complete.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-build.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-configure.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-download.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-install.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-mkdir.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-patch.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-test.rule"
+		},
+		{
+			"file" : "D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-subbuild/CMakeFiles/9eb3e1b89b00c756c3bc77201b6a4ac8/fetch_vk_bootstrap-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"fetch_vk_bootstrap-populate"
+		],
+		"name" : "fetch_vk_bootstrap-populate"
+	}
+}

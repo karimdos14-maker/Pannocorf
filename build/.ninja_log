@@ -1,0 +1,14 @@
+# ninja log v7
+39	1684	8203451707755558	CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/PipelineCTX.cpp.obj	ad559ff1c341014
+21	864	8203494068188851	CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/FrameCTX.cpp.obj	78fb8f93cc6cf51e
+11	1719	8203451707470595	CMakeFiles/Pannocorf.dir/main.cpp.obj	9ba04c0141bfcd68
+50	1761	8203451707865887	CMakeFiles/Pannocorf.dir/src/Render/Window/Window.cpp.obj	732107dfa2caa15a
+13	1206	8204075181923317	CMakeFiles/Pannocorf.dir/src/Render/RenderCore/Render.cpp.obj	e3a5490ecdd6c991
+24	1095	8203507099200838	CMakeFiles/Pannocorf.dir/src/Core/Engine.cpp.obj	62a6bebee7d25025
+34	2131	8203451707705219	CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxMore/swapchainCTX.cpp.obj	cebc18abe67ffb90
+30	5161	8203451707657935	CMakeFiles/Pannocorf.dir/src/Render/VulkanCTX/CtxBase/ctx.cpp.obj	6bea8c885d01551d
+1	6148	8203451707369838	_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj	362e6821a722c65
+6149	6410	8203451768849902	_deps/glm-build/glm/libglm.a	2c876a4a9f9645a5
+8	7400	8203451707440488	_deps/fetch_vk_bootstrap-build/CMakeFiles/vk-bootstrap.dir/src/VkBootstrap.cpp.obj	4b84654bea603bfb
+7400	7547	8203451781367124	_deps/fetch_vk_bootstrap-build/libvk-bootstrap.a	bcf7ea7c7e84d5e
+1207	1860	8204075193866793	Pannocorf.exe	d95a675f46488e5a
