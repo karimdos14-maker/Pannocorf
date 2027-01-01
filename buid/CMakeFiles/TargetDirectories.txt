@@ -1,7 +1,0 @@
-D:/programming/Pannocorf/buid/CMakeFiles/Pannocorf.dir
-D:/programming/Pannocorf/buid/CMakeFiles/ALL_BUILD.dir
-D:/programming/Pannocorf/buid/CMakeFiles/ZERO_CHECK.dir
-D:/programming/Pannocorf/buid/_deps/glm-build/CMakeFiles/ALL_BUILD.dir
-D:/programming/Pannocorf/buid/_deps/glm-build/glm/CMakeFiles/glm.dir
-D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-build/CMakeFiles/vk-bootstrap.dir
-D:/programming/Pannocorf/buid/_deps/fetch_vk_bootstrap-build/CMakeFiles/ALL_BUILD.dir
